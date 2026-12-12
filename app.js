@@ -82,25 +82,72 @@ const CONFIG = {
     cols: 10,
     entries: [
       { number: 1, answer: "RUNNING", row: 0, col: 0, direction: "down",
-        clue: "A hobby that involves voluntarily getting out of breath." },
+        clue: "Makes my calves hurt." },
       { number: 2, answer: "NCSTATE", row: 0, col: 3, direction: "down",
-        clue: "Home of the Wolfpack." },
+        clue: "Alma mater." },
       { number: 3, answer: "CHUD", row: 1, col: 3, direction: "across",
-        clue: "A four-letter insult reserved for a very special suspect." },
+        clue: "I'm a ____, I'm a ____." },
       { number: 4, answer: "MATH", row: 1, col: 8, direction: "down",
         clue: "The subject where finding X is perfectly normal." },
       { number: 5, answer: "RALEIGH", row: 4, col: 2, direction: "across",
-        clue: "The City of Oaks." },
+        clue: "Wake County seat." },
       { number: 6, answer: "COFFEE", row: 5, col: 9, direction: "down",
         clue: "A socially acceptable morning addiction." },
       { number: 7, answer: "GREENSBORO", row: 6, col: 0, direction: "across",
-        clue: "North Carolina's Gate City." },
+        clue: "The best city in the world." },
       { number: 8, answer: "BEAGLE", row: 6, col: 6, direction: "down",
         clue: "What breed is Sallie?" },
       { number: 9, answer: "SEPHORA", row: 8, col: 0, direction: "across",
         clue: "Where a quick shopping trip becomes an expensive one." },
       { number: 10, answer: "YANKEES", row: 11, col: 2, direction: "across",
         clue: "A derogatory term Southerners use for Northerners." },
+    ],
+  },
+
+  witness: {
+    intro:
+      "Detective, four individuals were spotted near the scene of the birthday theft. We need to reconstruct their whereabouts and determine who witnessed the crime. Use the following statements to uncover the truth.",
+    suspects: ["Lucy", "Charlie", "Sally", "Linus"],
+    fields: [
+      { key: "location", label: "Location", options: ["Library", "Kitchen", "Garden", "Bedroom"] },
+      { key: "object", label: "Object", options: ["Book", "Coffee", "Flowers", "Blanket"] },
+      { key: "time", label: "Arrival time", options: ["8 AM", "9 AM", "10 AM", "11 AM"] },
+    ],
+    blank: "Select",
+    statements: [
+      "Lucy was in the library.",
+      "The person in the library arrived at 9 AM.",
+      "Sally was carrying flowers.",
+      "The person carrying flowers was in the garden.",
+      "The garden visitor arrived at 11 AM.",
+      "Linus arrived earlier than Lucy.",
+      "The person in the bedroom was carrying a blanket.",
+      "Charlie was carrying coffee.",
+      "The witness was in the kitchen at 10 AM.",
+    ],
+    solution: {
+      Lucy: { location: "Library", object: "Book", time: "9 AM" },
+      Charlie: { location: "Kitchen", object: "Coffee", time: "10 AM" },
+      Sally: { location: "Garden", object: "Flowers", time: "11 AM" },
+      Linus: { location: "Bedroom", object: "Blanket", time: "8 AM" },
+    },
+    witness: "Charlie",
+    witnessPrompt: "Who witnessed the birthday theft?",
+    submit: "Submit Investigation",
+    hintButton: "Need a hint?",
+    hints: [
+      "Lucy arrived at 9 AM. Linus arrived before Lucy, so when must Linus have arrived?",
+      "Sally was carrying flowers, which means she was in the garden at 11 AM.",
+      "Charlie was carrying coffee, so he could not have been in the bedroom.",
+      "Charlie was in the kitchen at 10 AM.",
+    ],
+    retry: "The statements don't support this reconstruction.",
+    stamp: "WITNESS IDENTIFIED",
+    lines: [
+      "Excellent work, Detective! We've successfully reconstructed everyone's whereabouts.",
+      "Charlie has agreed to cooperate with our investigation.",
+      "According to his testimony, the birthday thief was a male individual acting suspiciously romantic. He appeared to be planning something.",
+      "Interesting... Very interesting.",
     ],
   },
 
@@ -170,6 +217,7 @@ const CONFIG = {
       "Forensics found Snoopy fur and croissant crumbs at the scene. The plot thickens...",
       "The pieces are starting to come together. Does this person look familiar to you?",
       "According to our findings, the victim enjoys books, coffee, and several other highly suspicious activities.",
+      "A witness has come forward. The thief was a man, acting suspiciously romantic. We're writing that down.",
       "Wait a minute... I think we know who this is!",
     ],
 
@@ -260,6 +308,7 @@ const CHAPTERS = [
   { id: "french", title: "Le Dossier Français", evidence: "🇫🇷", label: "Foreign dossier", run: runFrench },
   { id: "emoji", title: "The Library Files", evidence: "📚", label: "Coded books", run: runEmoji },
   { id: "crossword", title: "The Crossword Clues", evidence: "✏️", label: "Crossword", run: runCrossword },
+  { id: "witness", title: "Witness Investigation", evidence: "👁️", label: "Witness", run: runWitness },
   { id: "memories", title: "The Memory Vault", evidence: "📸", label: "Our memories", run: runMemories },
   { id: "fridge", title: "The Evidence Locker", evidence: "🔐", label: "The locker", run: runFridge },
 ];
@@ -604,8 +653,8 @@ function showIntro() {
    ===================================================================== */
 const VICTIM_POS = [50, 17];
 const VICTIM_ANCHOR = [50, 33];
-const BOARD_POS = [[21, 45], [79, 47], [21, 62], [79, 64], [21, 79], [79, 81], [50, 92]];
-const BOARD_ROT = [-6, 4, 3, -5, 5, -3, 2];
+const BOARD_POS = [[21, 45], [79, 47], [21, 62], [79, 64], [21, 79], [9, 30], [79, 81], [50, 92]];
+const BOARD_ROT = [-6, 4, 3, -5, 5, 7, -3, 2];
 
 // Splits the victim photo into one piece per case: rows of roughly equal pieces.
 function pieceLayout(n) {
@@ -1696,7 +1745,175 @@ function riddleStep(ch, r, onSolve) {
 }
 
 /* =====================================================================
-   Case 6: Memories (riddle, sort, gallery)
+   Case 6: Witness investigation
+   ===================================================================== */
+function runWitness(ch) {
+  const cfg = CONFIG.witness;
+  const picks = Object.fromEntries(
+    cfg.suspects.map((name) => [name, Object.fromEntries(cfg.fields.map((f) => [f.key, ""]))])
+  );
+  let witness = "";
+  let hintsShown = 0;
+  let locked = false;
+
+  const fieldSelect = (name, field) => `
+    <label class="wit-field">${esc(field.label)}
+      <select class="text wit-select" data-who="${esc(name)}" data-field="${esc(field.key)}">
+        <option value="">${esc(cfg.blank)}</option>
+        ${field.options.map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
+      </select>
+    </label>`;
+
+  const el = screen(`
+    ${chapterHead(ch)}
+    <div class="card paper">
+      <p>${esc(cfg.intro)}</p>
+    </div>
+    <div class="card paper wit-doc">
+      <div class="stamp">EVIDENCE</div>
+      <p class="eyebrow dark">Evidence document</p>
+      <ol class="wit-statements">
+        ${cfg.statements.map((s) => `<li>${esc(s)}</li>`).join("")}
+      </ol>
+    </div>
+    <div id="cards">
+      ${cfg.suspects
+        .map(
+          (name) => `
+        <div class="card paper wit-card">
+          <h3>${esc(name)}</h3>
+          ${cfg.fields.map((f) => fieldSelect(name, f)).join("")}
+        </div>`
+        )
+        .join("")}
+    </div>
+    <div class="card paper">
+      <h3>${esc(cfg.witnessPrompt)}</h3>
+      <div class="options" id="who" role="group" aria-label="${esc(cfg.witnessPrompt)}">
+        ${cfg.suspects
+          .map((name) => `<button type="button" class="opt wit-who" data-who="${esc(name)}" aria-pressed="false">${esc(name)}</button>`)
+          .join("")}
+      </div>
+      <div id="hintbox"></div>
+      <div class="links"><button type="button" class="btn link" id="hint">${esc(cfg.hintButton)}</button></div>
+      <p class="feedback" id="fb"></p>
+    </div>
+    <button type="button" class="btn primary block" id="submit">${esc(cfg.submit)}</button>
+    <div id="outro" hidden>
+      <div class="card paper">
+        <div class="script" id="script"></div>
+      </div>
+    </div>`);
+
+  const fb = el.querySelector("#fb");
+
+  function refreshTaken() {
+    const used = Object.fromEntries(cfg.fields.map((f) => [f.key, {}]));
+    for (const name of cfg.suspects) {
+      for (const field of cfg.fields) {
+        const value = picks[name][field.key];
+        if (value) used[field.key][value] = name;
+      }
+    }
+    el.querySelectorAll(".wit-select").forEach((sel) => {
+      const who = sel.dataset.who;
+      const key = sel.dataset.field;
+      [...sel.options].forEach((opt) => {
+        if (!opt.value) {
+          opt.disabled = false;
+          opt.hidden = false;
+          return;
+        }
+        const owner = used[key][opt.value];
+        const taken = !!(owner && owner !== who);
+        opt.disabled = taken;
+        opt.hidden = taken;
+      });
+    });
+  }
+
+  function clearMarks() {
+    el.querySelectorAll(".wit-select, .wit-who").forEach((node) => node.classList.remove("right", "wrong"));
+    setFeedback(fb, "");
+  }
+
+  el.querySelector("#cards").addEventListener("change", (e) => {
+    const sel = e.target.closest(".wit-select");
+    if (!sel || locked) return;
+    picks[sel.dataset.who][sel.dataset.field] = sel.value;
+    clearMarks();
+    refreshTaken();
+    Sound.key();
+  });
+
+  el.querySelector("#who").addEventListener("click", (e) => {
+    const btn = e.target.closest(".wit-who");
+    if (!btn || locked) return;
+    witness = btn.dataset.who;
+    el.querySelectorAll(".wit-who").forEach((node) => {
+      const on = node === btn;
+      node.classList.toggle("picked", on);
+      node.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    clearMarks();
+    Sound.key();
+  });
+
+  el.querySelector("#hint").addEventListener("click", () => {
+    if (locked || hintsShown >= cfg.hints.length) return;
+    const note = document.createElement("p");
+    note.className = "hint-text";
+    note.textContent = cfg.hints[hintsShown];
+    el.querySelector("#hintbox").appendChild(note);
+    hintsShown++;
+    Sound.key();
+    if (hintsShown >= cfg.hints.length) el.querySelector("#hint").disabled = true;
+  });
+
+  el.querySelector("#submit").addEventListener("click", () => {
+    if (locked) return;
+    let allRight = true;
+    el.querySelectorAll(".wit-select").forEach((sel) => {
+      const ok = picks[sel.dataset.who][sel.dataset.field] === cfg.solution[sel.dataset.who][sel.dataset.field];
+      sel.classList.toggle("right", ok);
+      sel.classList.toggle("wrong", !ok);
+      if (!ok) allRight = false;
+    });
+    el.querySelectorAll(".wit-who").forEach((btn) => {
+      const chosen = btn.dataset.who === witness;
+      btn.classList.toggle("right", chosen && witness === cfg.witness);
+      btn.classList.toggle("wrong", chosen && witness !== cfg.witness);
+    });
+    if (!witness || witness !== cfg.witness) allRight = false;
+
+    if (!allRight) {
+      buzz();
+      shake(el.querySelector("#submit"));
+      setFeedback(fb, cfg.retry, "bad");
+      return;
+    }
+
+    locked = true;
+    el.querySelectorAll(".wit-select, .wit-who, #hint, #submit").forEach((node) => {
+      node.disabled = true;
+    });
+    setFeedback(fb, "");
+    const outro = el.querySelector("#outro");
+    reveal(outro);
+    playScript(el.querySelector("#script"), cfg.lines).then(async () => {
+      const script = el.querySelector("#script");
+      script.insertAdjacentHTML("afterend", `<div class="stamp big wit-stamp">${esc(cfg.stamp)}</div>`);
+      Sound.win();
+      confetti(40);
+      script.parentElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      await wait(2000);
+      complete(ch.id);
+    });
+  });
+}
+
+/* =====================================================================
+   Case 7: Memories (riddle, sort, gallery)
    ===================================================================== */
 function runMemories(ch) {
   const photos = CONFIG.memories.photos;
@@ -1806,7 +2023,7 @@ function runMemories(ch) {
 }
 
 /* =====================================================================
-   Case 7: Fridge riddle and code
+   Case 8: Fridge riddle and code
    ===================================================================== */
 function runFridge(ch) {
   const cfg = CONFIG.fridge;
