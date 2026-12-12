@@ -835,15 +835,6 @@ body.warm .topbar { background: rgba(255, 240, 236, 0.85); color: #8a3b46; borde
   opacity: 0;
   animation: hbIn 1s 3.2s cubic-bezier(0.3, 1.5, 0.5, 1) forwards;
 }
-.surprise {
-  text-align: left;
-  color: #4a2a2a;
-  background: #fff;
-  border: 2px dashed #f2a7b8;
-  opacity: 0;
-  animation: fadeIn 0.8s 4.2s forwards;
-}
-.surprise img { width: 100%; border-radius: 6px; margin: 8px 0; }
 .final .btn.link { color: #a3334a; }
 
 /* ---------- confetti ---------- */

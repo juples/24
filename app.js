@@ -222,7 +222,7 @@ const CONFIG = {
       verdict: "GUILTY",
       sentence: [
         "A lifetime of loving the victim.",
-        "Providing unlimited hugs and kisses.",
+        "Providing unlimited Burger King and coffee.",
         "Mandatory birthday celebrations.",
         "No possibility of parole.",
       ],
@@ -232,12 +232,9 @@ const CONFIG = {
     confession: {
       lines: [
         "Okay, okay. I confess.",
-        "I stole your birthday.",
-        "But in my defense, I wanted to make it a little more special. I wanted to give you something that was made just for you, filled with things you love, little pieces of our lives, and a reminder of how much you mean to me.",
-        "I hope you had as much fun solving this mystery as I had putting it together.",
-        "Happy birthday, my love.",
+        "I stole your birthday. Now here is your prize! I hope you have an awesome birthday! I love you!!",
       ],
-      signoff: ["Your favorite convicted criminal,", "Julian ♡"],
+      signoff: ["Julian"],
       button: "Close the case",
     },
 
@@ -250,12 +247,6 @@ const CONFIG = {
         "Justice: Served.",
       ],
       celebration: "Happy Birthday!",
-      // The final surprise. Fill this in later; leave `image` empty for text only.
-      surprise: {
-        title: "Your birthday surprise",
-        text: "Something special is waiting for you...\n\n(Julian will fill this in.)",
-        image: "",
-      },
     },
   },
 };
@@ -312,7 +303,6 @@ const shuffle = (arr) => {
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const paragraphs = (text) => text.split("\n\n").map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
 
 function norm(s) {
   return s
@@ -925,17 +915,11 @@ function showConfession() {
 
 function showFinal() {
   const F = CONFIG.story.final;
-  const s = F.surprise;
   const el = screen(`
     <div class="final">
       <div class="final-stamp">${esc(F.stamp)}</div>
       <div class="case-summary">${F.lines.map((l, i) => `<p style="animation-delay:${1 + i * 0.5}s">${esc(l)}</p>`).join("")}</div>
       <h1 class="hb">${esc(F.celebration)}</h1>
-      <div class="card surprise">
-        <p class="eyebrow dark">🎁 ${esc(s.title)}</p>
-        ${s.image ? `<img src="${s.image}" alt="">` : ""}
-        ${paragraphs(s.text)}
-      </div>
       <div class="links"><button class="btn link" id="replay">↺ Replay the arrest</button></div>
     </div>`);
   requestAnimationFrame(() => document.body.classList.add("warm"));
