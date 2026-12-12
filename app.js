@@ -31,42 +31,92 @@ const CONFIG = {
   anagramNeed: 5,
 
   scattergories: {
-    seconds: 45,
-    letters: "ABCDEFGHJLMNPRSTW",
+    seconds: 30,
+    letters: ["B", "C", "M", "S"],
+    minScore: 4,
+    passStamp: "INVESTIGATION PASSED",
+    failLine: "Insufficient evidence, Detective. Headquarters requests another interrogation.",
     categories: [
-      "A food",
-      "An animal",
-      "A city or country",
-      "Something in a bedroom",
-      "A movie or TV show",
-      "A name",
+      { key: "food", label: "A food" },
+      { key: "animal", label: "An animal" },
+      { key: "place", label: "A city or country" },
+      { key: "bedroom", label: "Something in a bedroom" },
+      { key: "show", label: "A movie or TV show" },
+      { key: "name", label: "A name" },
     ],
+    // Add more accepted answers here. Matching ignores case, punctuation,
+    // leading articles, singular/plural, and small typos.
+    answers: {
+      B: {
+        food: ["Banana", "bread", "bacon", "burger", "bagel", "burrito", "broccoli", "beans", "beef", "brownie", "biscuit", "blueberry", "butter", "blackberry", "beef jerky", "baguette", "baked potato", "banana bread", "barbecue", "bisque", "blt", "boba", "bologna", "bratwurst", "brie", "brioche", "brisket", "brussels sprouts", "buffalo wings", "bun", "butter chicken"],
+        animal: ["Bear", "beagle", "bat", "butterfly", "bee", "buffalo", "bison", "bird", "baboon", "beetle", "bunny", "badger", "beaver", "bobcat", "bulldog", "barracuda", "basset hound", "blue jay", "blue whale", "boar", "border collie", "boxer", "bull", "bullfrog", "bumblebee", "buzzard"],
+        place: ["Boston", "Berlin", "Baltimore", "Barcelona", "Bangkok", "Brazil", "Belgium", "Bahamas", "Bulgaria", "Bolivia", "Budapest", "Beijing", "Brooklyn", "Birmingham", "Buffalo", "Baghdad", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belfast", "Belize", "Benin", "Bermuda", "Bhutan", "Bogota", "Bosnia", "Botswana", "Brisbane", "Bristol", "Brussels", "Bucharest", "Buenos Aires"],
+        bedroom: ["Bed", "blanket", "bookshelf", "book", "bureau", "blinds", "basket", "box", "bolster", "bedframe", "bedsheet", "backpack", "bedside table", "bathrobe", "bedspread", "bin", "body pillow", "bookcase", "box spring", "brush", "bulletin board", "bunk bed"],
+        show: ["Barbie", "Breaking Bad", "Batman", "Black Mirror", "Bridgerton", "Brooklyn Nine-Nine", "Brooklyn 99", "Better Call Saul", "Beauty and the Beast", "Beetlejuice", "Bluey", "Black Panther", "Brave", "Bob's Burgers", "Babe", "Bambi", "Big Hero 6", "The Big Bang Theory", "Big Little Lies", "Blade Runner", "Bones", "Boy Meets World", "The Boys", "The Breakfast Club", "Buffy"],
+        name: ["Ben", "Benjamin", "Bella", "Brittany", "Brian", "Brandon", "Brooke", "Blake", "Beth", "Barbara", "Bobby", "Bob", "Betty", "Bailey", "Bridget", "Beau", "Beatrice", "Becky", "Bianca", "Bill", "Billy", "Blair", "Bonnie", "Brad", "Bradley", "Brady", "Brenda", "Brianna", "Bruce", "Bruno", "Bryan", "Bryce"],
+      },
+      C: {
+        food: ["Coffee", "cake", "chicken", "cheese", "chocolate", "cookie", "cereal", "carrot", "cucumber", "corn", "cauliflower", "croissant", "crackers", "chips", "cherry", "cheesecake", "candy", "cupcake", "cabbage", "cannoli", "cantaloupe", "caramel", "cashew", "casserole", "celery", "cheddar", "chili", "chowder", "cinnamon roll", "cobbler", "coconut", "cola", "coleslaw", "cornbread", "crab", "cream", "crepe", "curry", "custard"],
+        animal: ["Cat", "cow", "cheetah", "crocodile", "camel", "chicken", "crab", "crow", "chimpanzee", "cobra", "cougar", "chameleon", "caterpillar", "coyote", "capybara", "canary", "cardinal", "catfish", "centipede", "chinchilla", "chipmunk", "clownfish", "cockatoo", "cockroach", "corgi", "crane", "crayfish", "cricket"],
+        place: ["Charlotte", "Chicago", "Canada", "China", "Colombia", "Cuba", "Chile", "Copenhagen", "Cairo", "Cleveland", "Cincinnati", "Charleston", "Cambridge", "Chapel Hill", "Cary", "Cambodia", "Cameroon", "Canberra", "Cape Town", "Caracas", "Casablanca", "Chad", "Chennai", "Cologne", "Colombo", "Columbus", "Congo", "Costa Rica", "Croatia", "Cyprus", "Czech Republic"],
+        bedroom: ["Chair", "closet", "clothes", "curtains", "carpet", "comforter", "candle", "clock", "charger", "cushion", "cabinet", "computer", "coat", "chest", "comb", "coat rack", "coaster", "coverlet", "crib"],
+        show: ["Cars", "Cinderella", "Coco", "Community", "Criminal Minds", "Coraline", "Clueless", "Cast Away", "Creed", "Chernobyl", "Chicago Fire", "Captain America", "Catfish", "Casablanca", "Charlie and the Chocolate Factory", "Cheers", "The Chronicles of Narnia", "The Conjuring", "The Crown", "CSI", "Curb Your Enthusiasm", "Crazy Rich Asians"],
+        name: ["Charlie", "Charlotte", "Chris", "Christopher", "Christina", "Caroline", "Catherine", "Claire", "Chloe", "Cameron", "Connor", "Caleb", "Carlos", "Cecilia", "Carla", "Caitlin", "Camila", "Carl", "Carmen", "Carol", "Carrie", "Casey", "Cassandra", "Chad", "Charles", "Chase", "Chelsea", "Christian", "Cindy", "Clara", "Cole", "Colin", "Cora", "Courtney", "Crystal", "Cynthia"],
+      },
+      M: {
+        food: ["Mango", "muffin", "mozzarella", "macaroni", "meatball", "mushroom", "milk", "melon", "mustard", "mayonnaise", "mashed potatoes", "meatloaf", "marshmallow", "mac and cheese", "macaroni and cheese", "m&ms", "mms", "maple syrup", "marinara", "marmalade", "meat pie", "meringue", "milkshake", "minestrone", "mint", "miso", "mocha", "mousse", "mussels", "mutton"],
+        animal: ["Monkey", "mouse", "mice", "moose", "meerkat", "moth", "mosquito", "mule", "macaw", "manatee", "marmot", "mongoose", "mole", "mallard", "manta ray", "magpie", "mandrill", "mare", "marlin", "mastiff", "millipede", "mink", "mockingbird", "mountain goat", "mountain lion", "mustang"],
+        place: ["Miami", "Madrid", "Mexico", "Montreal", "Manchester", "Munich", "Morocco", "Moscow", "Melbourne", "Milan", "Memphis", "Milwaukee", "Madagascar", "Malaysia", "Mongolia", "Monaco", "Mali", "Malta", "Manila", "Marseille", "Mauritius", "Moldova", "Mombasa", "Montenegro", "Monterrey", "Montevideo", "Mozambique", "Myanmar", "Minneapolis"],
+        bedroom: ["Mattress", "mirror", "makeup", "magazine", "monitor", "mat", "mouse", "mug", "mobile phone", "medicine", "mattress topper", "memory foam pillow", "makeup bag", "mattress pad", "mini fridge", "mosquito net", "music box"],
+        show: ["Moana", "Mean Girls", "Mulan", "Modern Family", "Madagascar", "Matilda", "Monsters Inc", "Minecraft Movie", "Mission Impossible", "Money Heist", "Mad Men", "Merlin", "Mamma Mia", "The Matrix", "The Mandalorian", "Maleficent", "Mary Poppins", "Men in Black", "Minions", "Mrs Doubtfire", "The Mummy", "Monk", "Monsters University"],
+        name: ["Mary", "Maria", "Michael", "Matthew", "Matt", "Michelle", "Madison", "Marcus", "Mark", "Megan", "Mia", "Maya", "Molly", "Max", "Melissa", "Maggie", "Marco", "Margaret", "Margot", "Marissa", "Martin", "Mason", "Mateo", "Melanie", "Mercedes", "Miguel", "Miles", "Miranda", "Monica", "Morgan"],
+      },
+      S: {
+        food: ["Sandwich", "soup", "salad", "spaghetti", "steak", "sushi", "salmon", "strawberry", "sausage", "spinach", "shrimp", "sugar", "salsa", "sweet potato", "sorbet", "scone", "sourdough", "salami", "salt", "samosa", "sauce", "seafood", "slider", "smoothie", "soda", "souffle", "sour cream", "squash", "stew", "stir fry", "stuffing", "sundae", "syrup"],
+        animal: ["Snake", "shark", "sheep", "seal", "squirrel", "spider", "swan", "snail", "sloth", "skunk", "salmon", "seahorse", "sparrow", "scorpion", "salamander", "sea lion", "sea turtle", "seagull", "serval", "slug", "snow leopard", "spaniel", "starfish", "stingray", "stork", "swordfish"],
+        place: ["Spain", "Sweden", "Switzerland", "Seattle", "San Francisco", "San Diego", "Sacramento", "Seoul", "Singapore", "Sydney", "Scotland", "Serbia", "Slovakia", "Slovenia", "Salem", "Savannah", "Stockholm", "San Antonio", "San Jose", "Santa Fe", "Santiago", "Sao Paulo", "Sarajevo", "Seville", "Shanghai", "South Africa", "South Korea", "St Louis", "Saint Louis", "Syracuse", "Sofia"],
+        bedroom: ["Sheets", "socks", "shoes", "shelf", "stuffed animal", "suitcase", "slippers", "sweater", "shirt", "stool", "speaker", "smartphone", "storage box", "side table", "scarf", "screen", "shade", "shoe rack", "shorts", "sleeping bag", "smoke alarm", "stereo", "sweatshirt"],
+        show: ["Shrek", "Star Wars", "Stranger Things", "Seinfeld", "SpongeBob", "Sherlock", "Scooby-Doo", "Spider-Man", "Superman", "Succession", "Sex and the City", "Supernatural", "Scream", "Snow White", "Severance", "The Simpsons", "Schitt's Creek", "Scrubs", "Silicon Valley", "The Sopranos", "The Sound of Music", "Spirited Away", "Squid Game", "Suits", "Superstore"],
+        name: ["Sally", "Sallie", "Sarah", "Sam", "Samuel", "Samantha", "Sophia", "Sofia", "Steven", "Steve", "Stephanie", "Sebastian", "Sabrina", "Sean", "Susan", "Sergio", "Sadie", "Sandra", "Santiago", "Savannah", "Scarlett", "Scott", "Serena", "Seth", "Shannon", "Sharon", "Shawn", "Sheila", "Shelby", "Simon", "Stella", "Stephen", "Sydney", "Sylvia"],
+      },
+    },
   },
 
   french: {
-    passage:
-      "Aujourd'hui, c'est l'anniversaire de Helen. Le matin, elle trouve une lettre mystérieuse " +
-      "sur la table de la cuisine. La lettre dit : « Cherche le chien blanc et noir. » " +
-      "Helen sourit, car elle adore Snoopy. Elle prend un café, mange un croissant, et commence son enquête.",
+    title: "Le dossier secret de Snoopy",
+    passage: [
+      "Snoopy semble être un petit chien innocent et adorable. Cependant, certaines personnes se posent des questions sur sa carrière militaire et ses combats aériens pendant la Première Guerre mondiale.",
+      "Certains experts en droit pensent qu'après une enquête plus approfondie, Snoopy pourrait être jugé pour crimes de guerre.",
+      "Grâce à sa popularité, à ses danses, à ses longues siestes et à son apparence adorable, Snoopy a jusqu'à présent échappé à la justice internationale.",
+    ],
     // The first option of each question is the correct one (they get shuffled on screen).
     questions: [
       {
-        q: "Qu'est-ce que c'est aujourd'hui ?",
-        options: ["L'anniversaire de Helen", "Noël", "Le premier jour d'école", "La fête nationale"],
+        q: "Pendant quelle guerre Snoopy a-t-il participé à des combats aériens ?",
+        options: ["La Première Guerre mondiale", "La Seconde Guerre mondiale", "La guerre froide", "La Révolution française"],
       },
       {
-        q: "Où trouve-t-elle la lettre ?",
-        options: ["Sur la table de la cuisine", "Dans son lit", "Dans la boîte aux lettres", "Sous la porte"],
+        q: "Pourquoi certains experts pensent-ils que Snoopy pourrait être jugé ?",
+        options: [
+          "Parce qu'il pourrait avoir commis des crimes de guerre.",
+          "Parce qu'il dort trop.",
+          "Parce qu'il a volé un anniversaire.",
+          "Parce qu'il refuse de travailler.",
+        ],
       },
       {
-        q: "Qui est « le chien blanc et noir » ?",
-        options: ["Snoopy", "Scooby-Doo", "Pluto", "Lassie"],
-      },
-      {
-        q: "Qu'est-ce qu'elle mange ?",
-        options: ["Un croissant", "Une pomme", "Un gâteau", "Une baguette"],
+        q: "Comment Snoopy a-t-il échappé à la justice internationale ?",
+        options: [
+          "Grâce à sa popularité et à son apparence adorable.",
+          "En quittant le pays.",
+          "En devenant avocat.",
+          "En changeant son identité.",
+        ],
       },
     ],
+    stamp: "DOSSIER CLASSÉ",
+    closing: "Malheureusement, nous n'avons pas suffisamment de preuves pour arrêter Snoopy. Il reste sous surveillance.",
+    closingEn: "(Unfortunately, we do not have sufficient evidence to arrest Snoopy. He remains under surveillance.)",
   },
 
   emoji: [
@@ -107,7 +157,7 @@ const CONFIG = {
   witness: {
     intro:
       "Detective, four individuals were spotted near the scene of the birthday theft. We need to reconstruct their whereabouts and determine who witnessed the crime. Use the following statements to uncover the truth.",
-    suspects: ["Lucy", "Charlie", "Sally", "Linus"],
+    suspects: ["Penelope", "Sallie", "Snoopy", "Tangelo"],
     fields: [
       { key: "location", label: "Location", options: ["Library", "Kitchen", "Garden", "Bedroom"] },
       { key: "object", label: "Object", options: ["Book", "Coffee", "Flowers", "Blanket"] },
@@ -115,37 +165,37 @@ const CONFIG = {
     ],
     blank: "Select",
     statements: [
-      "Lucy was in the library.",
+      "Penelope was in the library.",
       "The person in the library arrived at 9 AM.",
-      "Sally was carrying flowers.",
+      "Sallie was carrying flowers.",
       "The person carrying flowers was in the garden.",
       "The garden visitor arrived at 11 AM.",
-      "Linus arrived earlier than Lucy.",
+      "Tangelo arrived earlier than Penelope.",
       "The person in the bedroom was carrying a blanket.",
-      "Charlie was carrying coffee.",
+      "Snoopy was carrying coffee.",
       "The witness was in the kitchen at 10 AM.",
     ],
     solution: {
-      Lucy: { location: "Library", object: "Book", time: "9 AM" },
-      Charlie: { location: "Kitchen", object: "Coffee", time: "10 AM" },
-      Sally: { location: "Garden", object: "Flowers", time: "11 AM" },
-      Linus: { location: "Bedroom", object: "Blanket", time: "8 AM" },
+      Penelope: { location: "Library", object: "Book", time: "9 AM" },
+      Sallie: { location: "Garden", object: "Flowers", time: "11 AM" },
+      Snoopy: { location: "Kitchen", object: "Coffee", time: "10 AM" },
+      Tangelo: { location: "Bedroom", object: "Blanket", time: "8 AM" },
     },
-    witness: "Charlie",
+    witness: "Snoopy",
     witnessPrompt: "Who witnessed the birthday theft?",
     submit: "Submit Investigation",
     hintButton: "Need a hint?",
     hints: [
-      "Lucy arrived at 9 AM. Linus arrived before Lucy, so when must Linus have arrived?",
-      "Sally was carrying flowers, which means she was in the garden at 11 AM.",
-      "Charlie was carrying coffee, so he could not have been in the bedroom.",
-      "Charlie was in the kitchen at 10 AM.",
+      "Penelope arrived at 9 AM. Tangelo arrived before Penelope, so when must Tangelo have arrived?",
+      "Sallie was carrying flowers, which means she was in the garden at 11 AM.",
+      "Snoopy was carrying coffee, so he could not have been in the bedroom.",
+      "Snoopy was in the kitchen at 10 AM.",
     ],
     retry: "The statements don't support this reconstruction.",
     stamp: "WITNESS IDENTIFIED",
     lines: [
       "Excellent work, Detective! We've successfully reconstructed everyone's whereabouts.",
-      "Charlie has agreed to cooperate with our investigation.",
+      "Snoopy has agreed to cooperate with our investigation.",
       "According to his testimony, the birthday thief was a male individual acting suspiciously romantic. He appeared to be planning something.",
       "Interesting... Very interesting.",
     ],
@@ -653,8 +703,8 @@ function showIntro() {
    ===================================================================== */
 const VICTIM_POS = [50, 17];
 const VICTIM_ANCHOR = [50, 33];
-const BOARD_POS = [[21, 45], [79, 47], [21, 62], [79, 64], [21, 79], [9, 30], [79, 81], [50, 92]];
-const BOARD_ROT = [-6, 4, 3, -5, 5, 7, -3, 2];
+const BOARD_POS = [[21, 45], [79, 47], [21, 62], [79, 64], [21, 79], [18, 94], [79, 81], [50, 92]];
+const BOARD_ROT = [-6, 4, 3, -5, 5, -4, -3, 2];
 
 // Splits the victim photo into one piece per case: rows of roughly equal pieces.
 function pieceLayout(n) {
@@ -1137,6 +1187,34 @@ function runAnagram(ch) {
 /* =====================================================================
    Case 2: Scattergories
    ===================================================================== */
+function scatterForms(s) {
+  const n = norm(s);
+  if (!n) return [];
+  const parts = n.split(" ");
+  const last = parts[parts.length - 1];
+  const forms = new Set([last]);
+  if (last.length > 2) {
+    if (last.endsWith("ies") && last.length > 4) {
+      forms.add(last.slice(0, -3) + "y");
+      forms.add(last.slice(0, -1));
+    }
+    else if (/(ses|xes|zes|ches|shes)$/.test(last) && last.length > 4) forms.add(last.slice(0, -2));
+    else if (last.endsWith("es") && last.length > 4) {
+      forms.add(last.slice(0, -2));
+      forms.add(last.slice(0, -1));
+    } else if (last.endsWith("s") && !last.endsWith("ss") && last.length > 3) forms.add(last.slice(0, -1));
+    else if (last.endsWith("y") && !/[aeiou]y$/.test(last)) forms.add(last.slice(0, -1) + "ies");
+    else if (/(s|x|z|ch|sh)$/.test(last)) forms.add(last + "es");
+    else forms.add(last + "s");
+  }
+  return [...forms].map((f) => [...parts.slice(0, -1), f].join(" "));
+}
+
+function scatterAccepts(input, list, letter) {
+  const forms = scatterForms(input).filter((f) => f[0] === letter.toLowerCase());
+  return forms.some((f) => matches(f, list));
+}
+
 function runScatter(ch) {
   const cfg = CONFIG.scattergories;
   const el = screen(`
@@ -1144,14 +1222,15 @@ function runScatter(ch) {
     <div class="card paper">
       <div class="stamp">TIMED</div>
       <p>Every good alibi needs details.</p>
-      <p>You'll get <b>one letter</b> and <b>${cfg.categories.length} categories</b>. Name something for each one that starts with that letter before the clock runs out.</p>
+      <p>You'll get <b>one letter</b> and <b>${cfg.categories.length} categories</b>. Name something for each one that starts with that letter before the clock runs out. <b>${cfg.minScore}</b> accepted answers close the case.</p>
       <div class="big-letter" style="font-size:64px">${cfg.seconds}s</div>
       <button class="btn primary block" id="spin">Spin the letter</button>
     </div>`);
-  el.querySelector("#spin").addEventListener("click", spin);
+  el.querySelector("#spin").addEventListener("click", () => spin());
 
-  function spin() {
-    const letter = pick(cfg.letters.split(""));
+  function spin(exclude) {
+    const pool = cfg.letters.filter((l) => l !== exclude);
+    const letter = pick(pool);
     const el = screen(`
       ${chapterHead(ch)}
       <div class="card paper center">
@@ -1161,7 +1240,7 @@ function runScatter(ch) {
     const L = el.querySelector("#L");
     let n = 0;
     const timer = setInterval(() => {
-      L.textContent = pick(cfg.letters.split(""));
+      L.textContent = pick(cfg.letters);
       Sound.tick();
       if (++n > 16) {
         clearInterval(timer);
@@ -1185,7 +1264,7 @@ function runScatter(ch) {
       <div class="card paper">
         ${cats
           .map(
-            (c, i) => `<label class="cat"><span>${esc(c)}</span>
+            (c, i) => `<label class="cat"><span>${esc(c.label)}</span>
             <input class="text" data-i="${i}" autocomplete="off" autocapitalize="words" spellcheck="false"
               enterkeyhint="${i < cats.length - 1 ? "next" : "done"}" placeholder="${letter}..."></label>`
           )
@@ -1237,65 +1316,53 @@ function runScatter(ch) {
         buzz();
         el.querySelector("#tn").textContent = "0";
         tb.querySelector(".t-letter").textContent = "⏰";
-        setTimeout(() => review(letter, answers), 1100);
+        setTimeout(() => review(letter, answers, true), 1100);
       } else {
-        review(letter, answers);
+        review(letter, answers, false);
       }
     }
   }
 
-  function review(letter, answers) {
+  function review(letter, answers, timeUp) {
     const cats = cfg.categories;
-    const startsRight = (a) =>
-      a.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/^[^a-z0-9]+/i, "").charAt(0).toLowerCase() ===
-      letter.toLowerCase();
-    const rows = answers.map((a) => ({
-      a,
-      status: !a ? "empty" : startsRight(a) ? "ok" : "wrong",
-      accepted: !!a && startsRight(a),
-    }));
+    const rows = answers.map((a, i) => {
+      const list = cfg.answers[letter][cats[i].key];
+      return { a, accepted: scatterAccepts(a, list, letter), example: list[0] };
+    });
+    const score = rows.filter((r) => r.accepted).length;
+    const passed = score >= cfg.minScore;
+    const rating =
+      score === cats.length ? "Sherlock-level detective" :
+      score >= cfg.minScore ? "Seasoned inspector" :
+      score >= 2 ? "Promising rookie" : "Suspiciously innocent";
 
     const el = screen(`
       ${chapterHead(ch, "Review")}
       <div class="card paper">
-        <div class="stamp">LETTER ${letter}</div>
-        <p class="small">Judge your own alibi. Tap ✓ to strike any answer you can't defend.</p>
-        <div id="rows"></div>
-        <div class="score" id="score"></div>
-        <button class="btn primary block" id="file">File the report</button>
+        ${passed
+          ? `<div class="center"><div class="stamp big" style="font-size:20px;letter-spacing:0.06em;max-width:100%;white-space:normal;line-height:1.3">${esc(cfg.passStamp)}</div><p class="small">Letter ${letter}</p></div>`
+          : `<div class="center"><div class="stamp big">LETTER ${letter}</div></div><p>${esc(cfg.failLine)}</p>`}
+        <div id="rows">${rows
+          .map((r, i) => {
+            const why = r.accepted ? "" : `${r.a ? "Not accepted" : "No answer"}. Try: ${r.example}`;
+            return `<div class="rev-row"><div><span class="cat-name">${esc(cats[i].label)}</span>
+              <span class="ans">${r.a ? esc(r.a) : "&mdash;"}</span>${why ? `<span class="why">${esc(why)}</span>` : ""}</div>
+              <span class="judge ${r.accepted ? "yes" : "no"}">${r.accepted ? "✓" : "✗"}</span></div>`;
+          })
+          .join("")}</div>
+        <div class="score">${score} / ${cats.length}<br><span class="small">${rating}</span></div>
+        <button class="btn primary block" id="file">${passed ? "File the report" : "Try another letter"}</button>
       </div>`);
 
-    function draw() {
-      el.querySelector("#rows").innerHTML = rows
-        .map((r, i) => {
-          const why = r.status === "empty" ? "No answer" : r.status === "wrong" ? `Doesn't start with ${letter}` : "";
-          const judge =
-            r.status === "ok"
-              ? `<button class="judge ${r.accepted ? "yes" : "no"}" data-i="${i}">${r.accepted ? "✓" : "✗"}</button>`
-              : `<span class="judge no">✗</span>`;
-          return `<div class="rev-row"><div><span class="cat-name">${esc(cats[i])}</span>
-            <span class="ans">${r.a ? esc(r.a) : "&mdash;"}</span>${why ? `<span class="why">${why}</span>` : ""}</div>${judge}</div>`;
-        })
-        .join("");
-      const score = rows.filter((r) => r.accepted).length;
-      const rating =
-        score === cats.length ? "Sherlock-level detective" :
-        score >= 4 ? "Seasoned inspector" :
-        score >= 2 ? "Promising rookie" : "Suspiciously innocent";
-      el.querySelector("#score").innerHTML = `${score} / ${cats.length}<br><span class="small">${rating}</span>`;
-    }
-    draw();
-    el.querySelector("#rows").addEventListener("click", (e) => {
-      const b = e.target.closest("button.judge");
-      if (!b) return;
-      const r = rows[Number(b.dataset.i)];
-      r.accepted = !r.accepted;
-      Sound.key();
-      draw();
-    });
+    if (passed) Sound.win();
+    else if (!timeUp) buzz();
+
     el.querySelector("#file").addEventListener("click", () => {
-      Sound.win();
-      complete(ch.id);
+      if (passed) complete(ch.id);
+      else {
+        Sound.key();
+        spin(letter);
+      }
     });
   }
 }
@@ -1311,7 +1378,8 @@ function runFrench(ch) {
     <div class="card paper">
       <div class="stamp">CONFIDENTIEL</div>
       <p class="eyebrow dark">Document intercepté</p>
-      <p class="passage">${esc(cfg.passage)}</p>
+      <h3>${esc(cfg.title)}</h3>
+      ${cfg.passage.map((p) => `<p class="passage">${esc(p)}</p>`).join("")}
     </div>
     <div class="card paper" id="qcard"></div>`);
   const qcard = el.querySelector("#qcard");
@@ -1352,9 +1420,10 @@ function runFrench(ch) {
 
   function done() {
     qcard.innerHTML = `
-      <div class="stamp">RÉSOLU</div>
-      <h3>Dossier complet !</h3>
-      <p>Bravo, détective. Your French is impeccable.</p>
+      <div class="stamp">${esc(cfg.stamp)}</div>
+      <h3>${esc(cfg.stamp)}</h3>
+      <p>${esc(cfg.closing)}</p>
+      <p class="small">${esc(cfg.closingEn)}</p>
       <button class="btn primary block" id="go">Close the case</button>`;
     Sound.win();
     confetti(50);
