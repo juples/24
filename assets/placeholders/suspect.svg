@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <rect width="480" height="600" fill="#b9bec4"/>
+  <circle cx="240" cy="230" r="100" fill="#3b3f44"/>
+  <path d="M60 600c0-130 80-210 180-210s180 80 180 210z" fill="#3b3f44"/>
+  <rect x="150" y="205" width="70" height="22" rx="8" fill="none" stroke="#b9bec4" stroke-width="6"/>
+  <rect x="260" y="205" width="70" height="22" rx="8" fill="none" stroke="#b9bec4" stroke-width="6"/>
+  <line x1="220" y1="214" x2="260" y2="214" stroke="#b9bec4" stroke-width="6"/>
+  <text x="240" y="560" text-anchor="middle" font-family="Courier New, monospace" font-size="24" fill="#fff">assets/suspect.jpg</text>
+</svg>
