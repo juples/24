@@ -92,7 +92,7 @@ const CONFIG = {
       { number: 5, answer: "RALEIGH", row: 4, col: 2, direction: "across",
         clue: "Wake County seat." },
       { number: 6, answer: "COFFEE", row: 5, col: 9, direction: "down",
-        clue: "A socially acceptable morning addiction." },
+        clue: "The victim's morning ritual." },
       { number: 7, answer: "GREENSBORO", row: 6, col: 0, direction: "across",
         clue: "The best city in the world." },
       { number: 8, answer: "BEAGLE", row: 6, col: 6, direction: "down",
